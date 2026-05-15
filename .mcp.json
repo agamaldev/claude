@@ -1,0 +1,57 @@
+{
+  "$comment": "Project-scoped MCP servers. Each server is optional — comment out anything you don't need. Sensitive values should come from env vars, never hard-coded.",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}"
+      ],
+      "description": "Project file access scoped to this workspace."
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "${workspaceFolder}"
+      ],
+      "description": "Inspect commits, diffs, blame. Read-only by default."
+    },
+    "sqlserver": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlserver"
+      ],
+      "env": {
+        "MSSQL_CONNECTION_STRING": "${env:HEALIXACARE_MSSQL_CONN}"
+      },
+      "description": "Schema + query introspection for SQL Server. READ-ONLY queries only — never DDL/DML from MCP."
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "description": "Up-to-date docs lookup for .NET 10, EF Core 10, Angular 21, MediatR, FluentValidation. Reduces hallucinated APIs."
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp"
+      ],
+      "description": "Browser automation for verifying Angular UI changes end-to-end."
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "description": "HTTP fetch for live API smoke tests against the running host."
+    }
+  }
+}

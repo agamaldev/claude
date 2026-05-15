@@ -1,0 +1,27 @@
+# Editor
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local Claude Code settings (per-developer)
+.claude/settings.local.json
+
+# Build / runtime artifacts (this is a template repo — no build output should ever land here)
+bin/
+obj/
+node_modules/
+dist/
+build/
+
+# Secrets / env (never)
+.env
+.env.*
+secrets.json
+*.pfx
+*.bak
